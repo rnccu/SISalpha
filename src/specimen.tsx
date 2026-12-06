@@ -147,7 +147,7 @@ function Panel({ dark }: { dark: boolean }) {
               ["網站名稱", "font-serif text-[28px] font-bold leading-none", "iNCCU 服務捷徑"],
               ["區塊大標", "font-serif text-[24px] font-bold leading-tight", "個人化設定"],
               ["列標題 18", "text-[18px] font-bold", "宿舍修繕報修"],
-              ["內文 16", "text-[16px]", "校內服務要先登入 iNCCU，登入一次約可用一小時。"],
+              ["內文 16", "text-[16px]", "校內服務會先經過 iNCCU 登入，之後點服務就會直接進入。"],
               ["小字 14", "text-[14px] text-muted-foreground", "住宿・需登入 iNCCU・用過 3 次"],
               ["標籤 13", "text-[13px] font-medium", "常用 Most used"],
             ].map(([k, cls, text]) => (

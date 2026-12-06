@@ -104,8 +104,8 @@ export function SettingsDialog({ open, onOpenChange, s, update, replace, service
           <Segmented label="服務開在" value={s.target} onChange={(target) => update({ target })}
             options={[{ value: "_blank", label: "新分頁" }, { value: "_self", label: "目前分頁" }]} />
         </Row>
-        <Row label="登入提醒" hint="尚未登入時，點校內服務會先請你登入 iNCCU。">
-          <Switch label="登入提醒" checked={s.remind} onChange={(remind) => update({ remind })} />
+        <Row label="經 iNCCU 開啟" hint="校內服務先經過 iNCCU：還記得你就直接進入，否則先登入再跳到該服務。">
+          <Switch label="經 iNCCU 開啟" checked={s.remind} onChange={(remind) => update({ remind })} />
         </Row>
       </Group>
 

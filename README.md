@@ -1,5 +1,7 @@
 # 政在行動
 
+網址：https://rnccu.github.io/SISalpha/
+
 國立政治大學學生會出品。政大學生的整合入口：用學校 Google 帳號登入，一個地方找到課程查詢、校園公車、校園地圖、圖書館、iNCCU 校內服務，並產生學號 QR code。
 
 ## 功能
@@ -15,13 +17,11 @@
 
 本站沒有後端，資料只存在使用者瀏覽器（`zzxd:member`、`inccuPortal:v3`）。可加到手機主畫面（PWA）。
 
-## 上線前要做
+## Google 登入設定
 
-1. 到 Google Cloud Console 建立 OAuth 用戶端（類型：網頁應用程式），「已授權的 JavaScript 來源」加上網站網址，例如 `https://<帳號>.github.io`。
-2. 把用戶端 ID 填進 `src/config.ts`，或在 GitHub repo 的 Settings → Secrets and variables → Actions → Variables 新增 `VITE_GOOGLE_CLIENT_ID`。
-3. OAuth 同意畫面選「外部」即可，只用到 `openid email profile`，不需要 Google 審查。
-
-沒填用戶端 ID 時，登入頁會出現「以示範帳號進入」，只供預覽版面。
+- Google Cloud 專案 `nccusa-zheng-app`，OAuth 網頁用戶端「政在行動 網站」，用戶端 ID 寫在 `src/config.ts`（公開值，不是密鑰）。
+- 已授權的 JavaScript 來源：`https://rnccu.github.io`、`http://localhost:5173`、`http://localhost`。換網址時要回去加。
+- 同意畫面已發布為正式版（外部），只用 `openid email profile`，不需 Google 審查。上傳標誌會觸發審查，先別上傳。
 
 ## 開發
 

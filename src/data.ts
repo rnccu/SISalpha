@@ -16,8 +16,12 @@ export const LOGIN_URL = loginUrl();
  */
 export const ssoUrl = (sid: string) => `https://i.nccu.edu.tw/sso_app/NewMoltkeSSO.aspx?sid=${sid}&lan=zh-TW`;
 export const sidOf = (url: string) => /webapp\.nccu\.edu\.tw\/SSO2\/AppTransfer\.aspx\?(?:.*&)?sid=(\d+)/.exec(url)?.[1] ?? null;
-/** i.nccu 閒置多久會登出（實測值，見 README）；每次經 iNCCU 開服務都會重新計時 */
-export const SESSION_MS = 60 * 60 * 1000;
+/**
+ * 估計 i.nccu 閒置多久會登出；每次經 iNCCU 開服務都會重新計時。
+ * 2026-12-06 實測：閒置 30、60、120 分鐘後 i.nccu 與 webapp 都還有效，所以取 2 小時。
+ * 估太長也不會壞：免密碼直達失敗時只是停在 iNCCU 登入頁，登入後再點一次。
+ */
+export const SESSION_MS = 2 * 60 * 60 * 1000;
 
 export const ICONS = { ArrowRightLeft, Award, BadgeCheck, BookMarked, BookOpen, Brain, Building, Bus, Calendar, CalendarCheck, CalendarX, Car, ChartBar, Clock, Compass, CreditCard, Dices, Dumbbell, FileBadge, FileSpreadsheet, FileText, Gift, Globe, GraduationCap, Hammer, HeartHandshake, IdCard, Landmark, Laptop, Library, Link, ListChecks, MapPin, Megaphone, MessageSquareText, Mic, Music, Newspaper, Package, Percent, Plane, Presentation, Receipt, Scale, Search, Star, Stethoscope, Sun, ThumbsUp, Ticket, UserCog, Users, Utensils, Wallet, Wifi } satisfies Record<string, LucideIcon>;
 export type IconName = keyof typeof ICONS;

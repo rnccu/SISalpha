@@ -10,7 +10,7 @@
 |---|---|
 | 登入 | Google Identity Services，只收 `學號@g.nccu.edu.tw`。前端用 Google 公鑰驗章，並檢查 aud、iss、exp、hd |
 | 會員 QR code | 帳號 @ 前段是 8–10 碼數字時，產生只含學號的 QR code（`uqr`，白底黑碼，深色模式也一樣） |
-| iNCCU 捷徑 | 原「iNCCU 服務捷徑」整個搬進來：先經 i.nccu 登入，之後 AppTransfer 一小時內免重登 |
+| iNCCU 捷徑 | 原「iNCCU 服務捷徑」整個搬進來：校內服務經 i.nccu 跳轉（NewMoltkeSSO），i.nccu 還記得你就免密碼直達；估計已登出時開帶 ReturnUrl 的登入頁，登入後直接到該服務。實測閒置 2 小時仍有效 |
 | 課程查詢／校園公車／校園地圖 | 內嵌原網站（三站都沒有禁止嵌入），另有「在新分頁開啟」 |
 | 圖書館 | 館藏查詢直接帶關鍵字到 Primo；借閱紀錄等連結經由圖書館 SAML 登入再跳轉，已登入時直接通過 |
 | 會員管理 | 帳號資料、登出、深淺色、匯出設定、清除本機資料 |

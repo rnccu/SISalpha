@@ -6,10 +6,22 @@ import type { LucideIcon } from "lucide-react";
 
 export const DATA_UPDATED = "2026-12-06";
 
-/** 先走這條登入網址，iNCCU 才會替 webapp 建立登入狀態（登入後會停在成績查詢 sid=13） */
-export const LOGIN_URL =
-  "https://i.nccu.edu.tw/Login.aspx?ReturnUrl=%2fsso_app%2fNewMoltkeSSO.aspx%3fsid%3d13%26lan%3dzh-TW&sid=13&lan=zh-TW";
-export const SESSION_MS = 60 * 60 * 1000;
+/** iNCCU 登入網址：登入後會帶著 ReturnUrl 直接跳到該服務（預設停在成績查詢 sid=13） */
+export const loginUrl = (sid = "13") =>
+  `https://i.nccu.edu.tw/Login.aspx?ReturnUrl=%2fsso_app%2fNewMoltkeSSO.aspx%3fsid%3d${sid}%26lan%3dzh-TW&sid=${sid}&lan=zh-TW`;
+export const LOGIN_URL = loginUrl();
+/**
+ * 免密碼直達：i.nccu 還記得你時直接跳到該服務，並順便替 webapp 重新建立登入狀態。
+ * i.nccu 已登出時會掉到沒有 ReturnUrl 的登入頁，所以只在估計 i.nccu 還有效時使用。
+ */
+export const ssoUrl = (sid: string) => `https://i.nccu.edu.tw/sso_app/NewMoltkeSSO.aspx?sid=${sid}&lan=zh-TW`;
+export const sidOf = (url: string) => /webapp\.nccu\.edu\.tw\/SSO2\/AppTransfer\.aspx\?(?:.*&)?sid=(\d+)/.exec(url)?.[1] ?? null;
+/**
+ * 估計 i.nccu 閒置多久會登出；每次經 iNCCU 開服務都會重新計時。
+ * 2026-12-06 實測：閒置 30、60、120 分鐘後 i.nccu 與 webapp 都還有效，所以取 2 小時。
+ * 估太長也不會壞：免密碼直達失敗時只是停在 iNCCU 登入頁，登入後再點一次。
+ */
+export const SESSION_MS = 2 * 60 * 60 * 1000;
 
 export const ICONS = { ArrowRightLeft, Award, BadgeCheck, BookMarked, BookOpen, Brain, Building, Bus, Calendar, CalendarCheck, CalendarX, Car, ChartBar, Clock, Compass, CreditCard, Dices, Dumbbell, FileBadge, FileSpreadsheet, FileText, Gift, Globe, GraduationCap, Hammer, HeartHandshake, IdCard, Landmark, Laptop, Library, Link, ListChecks, MapPin, Megaphone, MessageSquareText, Mic, Music, Newspaper, Package, Percent, Plane, Presentation, Receipt, Scale, Search, Star, Stethoscope, Sun, ThumbsUp, Ticket, UserCog, Users, Utensils, Wallet, Wifi } satisfies Record<string, LucideIcon>;
 export type IconName = keyof typeof ICONS;

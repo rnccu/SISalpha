@@ -27,8 +27,8 @@ export function LoginPrompt() {
   if (loggedIn || waiting) return null;
   return (
     <div className="mx-5 flex flex-wrap items-center gap-3 border-s-2 border-brand-ink ps-3">
-      <p className="min-w-0 flex-1 basis-60 text-[15px]">校內服務要先登入 iNCCU，登入一次約可用一小時。帳號密碼只在 iNCCU 網站輸入。</p>
-      <Button onClick={() => openLogin(null)}><LogIn aria-hidden />登入 iNCCU</Button>
+      <p className="min-w-0 flex-1 basis-60 text-[15px]">校內服務會先經過 iNCCU 登入，之後只要 iNCCU 還記得你，點服務就會直接進入。帳號密碼只在 iNCCU 網站輸入。</p>
+      <Button onClick={() => openLogin()}><LogIn aria-hidden />登入 iNCCU</Button>
     </div>
   );
 }

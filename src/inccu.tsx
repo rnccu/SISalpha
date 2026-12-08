@@ -2,7 +2,7 @@
 import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { notify } from "@/components/ui/toast";
-import { LOGIN_URL, loginUrl, needsLogin, SESSION_MS, sidOf, ssoUrl, type Service } from "@/data";
+import { LOGIN_URL, needsLogin, SESSION_MS, sidOf, ssoUrl, type Service } from "@/data";
 import { useNow, type Settings } from "@/store";
 
 type Update = (p: Partial<Settings> | ((s: Settings) => Partial<Settings>)) => void;
@@ -10,7 +10,7 @@ type Update = (p: Partial<Settings> | ((s: Settings) => Partial<Settings>)) => v
 interface Inccu {
   loggedIn: boolean;
   mins: number;
-  /** 開啟服務；校內服務會經過 iNCCU，還記得你就直接進入，否則先到登入頁、登入後直接跳到該服務 */
+  /** 開啟服務；校內服務一律經 iNCCU 免密碼直達，還登入著就直接進入，已登出才停在登入頁 */
   open: (svc: Service) => void;
   go: (svc: Service, target?: Settings["target"]) => void;
   openLogin: () => void;
@@ -30,15 +30,17 @@ export function InccuProvider({ s, update, children }: { s: Settings; update: Up
   const mins = Math.min(SESSION_MS / 60_000, Math.max(1, Math.ceil(left / 60_000)));
 
   const go = useCallback((svc: Service, target: Settings["target"] = s.target) => {
-    // 校內服務改走 iNCCU：還登入著就用免密碼直達，否則開帶 ReturnUrl 的登入頁。兩種都會重新計時。
+    // 校內服務一律先走免密碼直達：網頁讀不到 i.nccu 的真實登入狀態，本機計時只是估計，
+    // 在別處登入、換裝置或閒置過久都會誤判。直達在 i.nccu 還登入時直接進入服務；
+    // 已登出才會停在 iNCCU 登入頁，登入後再點一次即可。
     const sid = s.remind && needsLogin(svc) ? sidOf(svc.url) : null;
-    const url = sid ? (loggedIn ? ssoUrl(sid) : loginUrl(sid)) : svc.url;
+    const url = sid ? ssoUrl(sid) : svc.url;
     update((p) => ({
       usage: { ...p.usage, [svc.id]: { n: (p.usage[svc.id]?.n ?? 0) + 1, last: Date.now() } },
       ...(sid ? { loginAt: Date.now() } : {}),
     }));
     window.open(url, target, target === "_blank" ? "noopener" : undefined);
-  }, [s.target, s.remind, loggedIn, update]);
+  }, [s.target, s.remind, update]);
 
   const openLogin = useCallback(() => {
     const w = 520, h = 680;

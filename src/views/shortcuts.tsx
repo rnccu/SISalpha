@@ -17,7 +17,7 @@ export function InccuStatus({ className }: { className?: string }) {
   const { loggedIn, mins } = useInccu();
   return (
     <span className={cn("whitespace-nowrap tnum", loggedIn && mins <= 5 && "text-now-ink", className)}>
-      {loggedIn ? `iNCCU 已登入，約剩 ${mins} 分鐘` : "尚未登入 iNCCU"}
+      {loggedIn ? `iNCCU 應該還登入著，估計約剩 ${mins} 分鐘` : "不確定 iNCCU 是否登入"}
     </span>
   );
 }
@@ -27,7 +27,7 @@ export function LoginPrompt() {
   if (loggedIn || waiting) return null;
   return (
     <div className="mx-5 flex flex-wrap items-center gap-3 border-s-2 border-brand-ink ps-3">
-      <p className="min-w-0 flex-1 basis-60 text-[15px]">校內服務會先經過 iNCCU 登入，之後只要 iNCCU 還記得你，點服務就會直接進入。帳號密碼只在 iNCCU 網站輸入。</p>
+      <p className="min-w-0 flex-1 basis-60 text-[15px]">已經在別處登入 iNCCU 的話，直接點服務就會進入；還沒登入就先按右邊登入。帳號密碼只在 iNCCU 網站輸入。</p>
       <Button onClick={() => openLogin()}><LogIn aria-hidden />登入 iNCCU</Button>
     </div>
   );

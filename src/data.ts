@@ -12,7 +12,8 @@ export const loginUrl = (sid = "13") =>
 export const LOGIN_URL = loginUrl();
 /**
  * 免密碼直達：i.nccu 還記得你時直接跳到該服務，並順便替 webapp 重新建立登入狀態。
- * i.nccu 已登出時會掉到沒有 ReturnUrl 的登入頁，所以只在估計 i.nccu 還有效時使用。
+ * i.nccu 已登出時會掉到沒有 ReturnUrl 的登入頁（登入後要再點一次）。
+ * 校內服務一律先走這條：Login.aspx 就算已登入也會要求重新輸入密碼，比多點一次更糟。
  */
 export const ssoUrl = (sid: string) => `https://i.nccu.edu.tw/sso_app/NewMoltkeSSO.aspx?sid=${sid}&lan=zh-TW`;
 export const sidOf = (url: string) => /webapp\.nccu\.edu\.tw\/SSO2\/AppTransfer\.aspx\?(?:.*&)?sid=(\d+)/.exec(url)?.[1] ?? null;

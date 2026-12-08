@@ -1,4 +1,4 @@
-import { Switch as S } from "@base-ui/react/switch";
+import { Switch as S } from "@animate-ui/react/primitives/base-ui/switch";
 
 export function Switch({ checked, onChange, label }: { checked: boolean; onChange: (v: boolean) => void; label: string }) {
   return (

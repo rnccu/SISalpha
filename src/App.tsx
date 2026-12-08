@@ -1,7 +1,9 @@
+import { MotionConfig } from "motion/react";
 import { useCallback, useEffect, useState } from "react";
 import { Ctx } from "@/app-context";
 import { useMember } from "@/auth";
 import { Footer } from "@/components/footer";
+import { SlideMark } from "@/components/ui/slide-mark";
 import { Toaster } from "@/components/ui/toast";
 import { APP_NAME } from "@/config";
 import { InccuProvider } from "@/inccu";
@@ -44,6 +46,7 @@ export default function App() {
   const nav = [HOME, ...MODULES];
 
   return (
+    <MotionConfig reducedMotion="user">
     <Ctx.Provider value={{ s, update, replace, member, signOut, navigate }}>
       <InccuProvider s={s} update={update}>
         <div className={cn("mx-auto flex min-h-dvh max-w-[1080px] flex-col select-none pt-[env(safe-area-inset-top)]",
@@ -62,9 +65,10 @@ export default function App() {
             <nav aria-label="主選單" className="-mx-1 hidden gap-1 overflow-x-auto border-b border-border [scrollbar-width:none] md:flex">
               {nav.map((m) => (
                 <a key={m.id} href={`#/${m.id}`} aria-current={route === m.id ? "page" : undefined}
-                  className={cn("-mb-px inline-flex min-h-11 shrink-0 items-center whitespace-nowrap border-b-2 border-transparent px-3 text-[15px] text-muted-foreground hover:text-foreground",
-                    route === m.id && "border-brand-ink font-medium text-brand-ink")}>
+                  className={cn("relative inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-3 text-[15px] text-muted-foreground transition-colors hover:text-foreground",
+                    route === m.id && "font-medium text-brand-ink")}>
                   {m.title}
+                  {route === m.id && <SlideMark id="nav-top" />}
                 </a>
               ))}
             </nav>
@@ -93,8 +97,9 @@ export default function App() {
                 return (
                   <li key={id}>
                     <a href={`#/${id}`} aria-current={on ? "page" : undefined}
-                      className={cn("flex min-h-16 flex-col items-center justify-center gap-1 text-[12px] text-muted-foreground",
+                      className={cn("relative flex min-h-16 flex-col items-center justify-center gap-1 text-[12px] text-muted-foreground transition-colors",
                         on && "font-medium text-brand-ink")}>
+                      {on && <SlideMark id="nav-bottom" edge="top" />}
                       <m.icon aria-hidden className="size-6" strokeWidth={on ? 2.25 : 1.75} />
                       {m.short}
                     </a>
@@ -107,5 +112,6 @@ export default function App() {
         <Toaster />
       </InccuProvider>
     </Ctx.Provider>
+    </MotionConfig>
   );
 }

@@ -52,7 +52,7 @@ export function HomeView() {
 
         {top.length > 0 && (<>
           <SectionLabel zh="常用的 iNCCU 服務" en="Most used" aside={<a href="#/inccu" className="text-brand-ink underline-offset-4 hover:underline">全部</a>} className="mb-1" />
-          <ServiceList items={top} showCategory />
+          <ServiceList items={top} showCategory reorder />
         </>)}
       </div>
     </>

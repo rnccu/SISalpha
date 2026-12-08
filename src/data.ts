@@ -6,10 +6,13 @@ import type { LucideIcon } from "lucide-react";
 
 export const DATA_UPDATED = "2026-12-06";
 
-/** iNCCU 登入網址：登入後會帶著 ReturnUrl 直接跳到該服務（預設停在成績查詢 sid=13） */
-export const loginUrl = (sid = "13") =>
-  `https://i.nccu.edu.tw/Login.aspx?ReturnUrl=%2fsso_app%2fNewMoltkeSSO.aspx%3fsid%3d${sid}%26lan%3dzh-TW&sid=${sid}&lan=zh-TW`;
-export const LOGIN_URL = loginUrl();
+/**
+ * iNCCU 登入網址：用不帶 ReturnUrl 的登入頁。
+ * 2026-11-30 起 i.nccu 加了 CSP form-action 'self'，帶 ReturnUrl 登入時表單送出後會轉址到
+ * webapp.nccu.edu.tw，Chrome 依 CSP 擋下，登入按鈕看起來按不下去（2026-12-08 查證）。
+ * 登入後開服務一律走 ssoUrl，會順便建立 webapp 登入狀態。
+ */
+export const LOGIN_URL = "https://i.nccu.edu.tw/Login.aspx";
 /**
  * 免密碼直達：i.nccu 還記得你時直接跳到該服務，並順便替 webapp 重新建立登入狀態。
  * i.nccu 已登出時會掉到沒有 ReturnUrl 的登入頁（登入後要再點一次）。

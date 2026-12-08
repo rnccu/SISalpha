@@ -47,4 +47,5 @@
 - Vite 8＋React 19＋TypeScript strict＋Tailwind 4，`vite-plugin-singlefile` 輸出單一 `index.html`。
 - 服務清單在 `src/data.ts`，換網址只改這裡。
 - 設定、收藏、使用次數存在 localStorage（`inccuPortal:v3`），會自動沿用舊版原型的資料；登入資料在 `zzxd:member`。
+- 動畫用 Animate UI（`@animate-ui/react`）的 Base UI primitives：`components/ui/` 只把 import 從 `@base-ui/react/*` 換成 `@animate-ui/react/primitives/base-ui/*`，樣式仍由本站 token 決定。不要用它的成品元件（有陰影、漸層和自己的配色）。導覽列與分類的選取線用 `components/ui/slide-mark.tsx`（Motion `layoutId`），常用區排序用 `layout`。整站包在 `MotionConfig reducedMotion="user"`，系統開「減少動態效果」時不播動畫。
 - QR code 用 `uqr`；PWA 檔案在 `public/`（manifest、sw.js、圖示）。

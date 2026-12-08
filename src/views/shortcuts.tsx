@@ -5,6 +5,7 @@ import { SectionLabel } from "@/components/section-label";
 import { ServiceRow, type RowHandlers } from "@/components/service-row";
 import { SettingsDialog } from "@/components/settings-dialog";
 import { Button } from "@/components/ui/button";
+import { SlideMark } from "@/components/ui/slide-mark";
 import { Input } from "@/components/ui/input";
 import { notify } from "@/components/ui/toast";
 import { CATEGORIES, DATA_UPDATED, SERVICES, type Service } from "@/data";
@@ -46,14 +47,14 @@ export function useRowHandlers(): RowHandlers {
   };
 }
 
-export function ServiceList({ items, showCategory = false }: { items: Service[]; showCategory?: boolean }) {
+export function ServiceList({ items, showCategory = false, reorder = false }: { items: Service[]; showCategory?: boolean; reorder?: boolean }) {
   const { s } = useApp();
   const h = useRowHandlers();
   return (
     <ul role="list" className="mb-10 grid md:mx-5 md:grid-cols-2 md:gap-x-8">
       {items.map((x) => (
         <ServiceRow key={x.id} s={x} h={h} fav={s.favs.includes(x.id)} uses={s.usage[x.id]?.n ?? 0}
-          showCategory={showCategory} showIcon={s.icons} compact={s.density === "compact"} />
+          showCategory={showCategory} showIcon={s.icons} compact={s.density === "compact"} reorder={reorder} />
       ))}
     </ul>
   );
@@ -128,9 +129,10 @@ export function ShortcutsView() {
       <div role="group" aria-label="依分類篩選" className="mx-5 mt-6 flex gap-1 overflow-x-auto border-b border-border [scrollbar-width:none]">
         {filters.map((f) => (
           <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}
-            className={cn("-mb-px min-h-11 shrink-0 whitespace-nowrap border-b-2 border-transparent px-3 text-[15px] text-muted-foreground hover:text-foreground",
-              filter === f.id && "border-brand-ink font-medium text-brand-ink")}>
+            className={cn("relative min-h-11 shrink-0 whitespace-nowrap px-3 text-[15px] text-muted-foreground transition-colors hover:text-foreground",
+              filter === f.id && "font-medium text-brand-ink")}>
             {f.name}
+            {filter === f.id && <SlideMark id="inccu-filter" />}
           </button>
         ))}
       </div>
@@ -138,7 +140,7 @@ export function ShortcutsView() {
       <div className="pt-8">
         {showHome && s.topN > 0 && top.length > 0 && (<>
           <SectionLabel zh="常用" en="Most used" aside={s.topSort === "count" ? "依使用次數" : "依最近使用"} className="mb-1" />
-          <ServiceList items={top} showCategory />
+          <ServiceList items={top} showCategory reorder />
         </>)}
         {showHome && favs.length > 0 && (<>
           <SectionLabel zh="收藏" en="Favorites" aside={`${favs.length} 項`} className="mb-1" />

@@ -1,5 +1,5 @@
-import { Toggle } from "@base-ui/react/toggle";
-import { ToggleGroup } from "@base-ui/react/toggle-group";
+import { Toggle } from "@animate-ui/react/primitives/base-ui/toggle";
+import { ToggleGroup } from "@animate-ui/react/primitives/base-ui/toggle-group";
 
 /** 二到三個互斥選項 */
 export function Segmented<T extends string>({ label, value, options, onChange }: {

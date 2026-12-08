@@ -1,4 +1,4 @@
-import { Toast } from "@base-ui/react/toast";
+import { Toast } from "@animate-ui/react/primitives/base-ui/toast";
 
 export const toastManager = Toast.createToastManager();
 export const notify = (title: string) => toastManager.add({ title, timeout: 2600 });

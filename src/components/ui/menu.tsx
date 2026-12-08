@@ -1,5 +1,5 @@
-import { ContextMenu } from "@base-ui/react/context-menu";
-import { Menu as M } from "@base-ui/react/menu";
+import { ContextMenu } from "@animate-ui/react/primitives/base-ui/context-menu";
+import { Menu as M } from "@animate-ui/react/primitives/base-ui/menu";
 import type { LucideIcon } from "lucide-react";
 import type { ReactElement, ReactNode } from "react";
 

@@ -1,4 +1,5 @@
 import { Ellipsis, EyeOff, RotateCcw, SquareArrowOutUpRight, Star, Trash2 } from "lucide-react";
+import { motion } from "motion/react";
 import { ActionMenu, ContextActions, type MenuAction } from "@/components/ui/menu";
 import { CATEGORIES, ICONS, needsLogin, type Service } from "@/data";
 import { cn } from "@/lib/utils";
@@ -12,13 +13,15 @@ export interface RowHandlers {
   remove: (s: Service) => void;
 }
 
-export function ServiceRow({ s, fav, uses, showCategory, showIcon, compact, h }: {
+export function ServiceRow({ s, fav, uses, showCategory, showIcon, compact, reorder = false, h }: {
   s: Service;
   fav: boolean;
   uses: number;
   showCategory: boolean;
   showIcon: boolean;
   compact: boolean;
+  /** 順序變動時滑到新位置（常用區用） */
+  reorder?: boolean;
   h: RowHandlers;
 }) {
   const Icon = ICONS[s.icon] ?? ICONS.Link;
@@ -38,7 +41,7 @@ export function ServiceRow({ s, fav, uses, showCategory, showIcon, compact, h }:
   ];
 
   return (
-    <li className="border-b border-border">
+    <motion.li layout={reorder ? "position" : false} transition={{ type: "spring", stiffness: 400, damping: 36 }} className="border-b border-border">
       <ContextActions actions={actions}>
         <div className="flex items-center">
           <button
@@ -79,6 +82,6 @@ export function ServiceRow({ s, fav, uses, showCategory, showIcon, compact, h }:
           />
         </div>
       </ContextActions>
-    </li>
+    </motion.li>
   );
 }

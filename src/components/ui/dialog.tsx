@@ -1,4 +1,4 @@
-import { Dialog as D } from "@base-ui/react/dialog";
+import { Dialog as D } from "@animate-ui/react/primitives/base-ui/dialog";
 import { X } from "lucide-react";
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";

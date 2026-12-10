@@ -5,6 +5,7 @@ import { SectionLabel } from "@/components/section-label";
 import { Button } from "@/components/ui/button";
 import { APP_NAME, GOOGLE_CLIENT_ID, SCHOOL_DOMAIN } from "@/config";
 import { MODULES } from "@/modules";
+import { isNative } from "@/native";
 
 /** LINE、Instagram、Facebook 的內建瀏覽器不能用 Google 登入（Google 的政策） */
 const inAppBrowser = /Line\/|FBAN|FBAV|Instagram|MicroMessenger/i.test(navigator.userAgent);
@@ -15,7 +16,7 @@ export function SignInView({ onSignIn }: { onSignIn: (m: Member) => void }) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    if (!GOOGLE_CLIENT_ID || inAppBrowser) return;
+    if (!GOOGLE_CLIENT_ID || inAppBrowser || isNative) return;
     let alive = true;
     loadGsi().then((id) => {
       if (!alive || !btn.current) return;
@@ -59,12 +60,14 @@ export function SignInView({ onSignIn }: { onSignIn: (m: Member) => void }) {
               <p className="border-s-2 border-brand-ink ps-3 text-[15px]">
                 LINE、Instagram 等 App 裡的瀏覽器不能用 Google 登入。請點右上角選單，選「用預設瀏覽器開啟」或「在 Safari／Chrome 開啟」。
               </p>
-            ) : GOOGLE_CLIENT_ID ? (
+            ) : GOOGLE_CLIENT_ID && !isNative ? (
               <div ref={btn} aria-busy={busy} className="w-full max-w-[360px]" />
             ) : (
               <div className="grid gap-3">
                 <p className="border-s-2 border-brand-ink ps-3 text-[15px]">
-                  這個版本還沒設定 Google 登入（<code className="text-[14px]">src/config.ts</code>）。可以先用示範帳號看看畫面。
+                  {isNative
+                    ? "App 原型版還沒接上原生 Google 登入（Google 不允許在 App 內嵌網頁登入）。先用示範帳號看看畫面。"
+                    : <>這個版本還沒設定 Google 登入（<code className="text-[14px]">src/config.ts</code>）。可以先用示範帳號看看畫面。</>}
                 </p>
                 <div><Button onClick={() => onSignIn({ ...DEMO_MEMBER, signedInAt: Date.now() })}>以示範帳號進入</Button></div>
               </div>

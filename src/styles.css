@@ -152,3 +152,71 @@
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- 首頁動態磚（views/home.tsx） ----------
+   磚色都是白字 4.5:1 以上。政大藍放 iNCCU，其他功能用一組深色區分，紙白只給會員證。 */
+:root {
+  --tile-blue: var(--nccu-blue); --tile-teal: #00706f; --tile-rust: #b5400f; --tile-plum: #6e2b86;
+  --tile-green: #237a2e; --tile-graphite: #2a2d33; --tile-ink: #1f4e8c; --tile-paper: #f3f1ec;
+  --u: calc((100vw - 40px - 3 * 8px) / 4);
+  --tile-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+@media (min-width: 700px) { :root { --u: 88px; } }
+.dark { --tile-paper: #f3f1ec; }
+
+.tile-groups { display: flex; flex-wrap: wrap; gap: 32px 40px; padding-bottom: 40px; }
+.tile-group-title { margin-bottom: 12px; font-size: 18px; font-weight: 400; letter-spacing: .08em; color: var(--muted-foreground); }
+.tile-grid { display: grid; grid-template-columns: repeat(4, var(--u)); grid-auto-rows: var(--u); gap: 8px; grid-auto-flow: dense; }
+@media (min-width: 700px) { .tile-grid:not(.tile-grid-4) { grid-template-columns: repeat(6, var(--u)); } }
+
+.tile { position: relative; overflow: hidden; display: block; text-align: start; background: var(--c, var(--tile-graphite)); color: #fff;
+  transform-origin: left center; transition: transform .15s ease, filter .15s; cursor: pointer; }
+.tile:hover { filter: brightness(1.12); }
+.tile:active { transform: scale(.97); }
+.tile:focus-visible, .tile-pause:focus-visible { outline: 3px solid #0b0c0c; outline-offset: 2px; box-shadow: 0 0 0 6px #ffdd00; }
+.s11 { grid-column: span 1; grid-row: span 1; } .s21 { grid-column: span 2; grid-row: span 1; }
+.s22 { grid-column: span 2; grid-row: span 2; } .s42 { grid-column: span 4; grid-row: span 2; }
+
+.tile-faces { position: absolute; inset: 0; }
+.tile-face { position: absolute; inset-inline: 0; top: 0; height: 100%; display: flex; flex-direction: column; padding: 14px 14px 40px; }
+.tile-face + .tile-face { top: 100%; }
+.s11 .tile-face { padding: 10px 10px 30px; }
+.s21 .tile-face { padding: 10px 12px 30px; }
+.tile-name { position: absolute; inset-inline: 12px; bottom: 8px; z-index: 2; display: flex; align-items: end; justify-content: space-between; gap: 8px;
+  font-size: 15px; line-height: 1.3; }
+.s11 .tile-name { inset-inline: 8px; bottom: 6px; font-size: 13px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; display: block; }
+.tile-badge { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; text-align: end; }
+.tile-big { font-weight: 300; font-size: 64px; line-height: 1; letter-spacing: -.03em; }
+.tile-big sub { margin-inline-start: 6px; font-size: 17px; font-weight: 400; letter-spacing: 0; vertical-align: baseline; }
+.tile-ln { font-size: 15px; line-height: 1.5; }
+.tile-ln b { font-weight: 700; }
+.tile-dim { font-size: 14px; color: rgb(255 255 255 / .86); }
+.tile-art { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .5; }
+
+.tile-paper { color: #16181c; }
+.tile-paper .tile-face { padding: 10px 10px 34px; align-items: center; }
+.tile-paper .tile-qr { width: 66%; aspect-ratio: 1; }
+.tile-paper .tile-qr svg { width: 100%; height: 100%; }
+.tile-paper .tile-id { margin-top: 2px; font-size: 14px; font-weight: 700; letter-spacing: .06em; }
+.tile-paper .tile-id span { font-weight: 400; color: #4a4d55; }
+.tile-paper .tile-badge { color: #4a4d55; font-weight: 500; }
+.tile-add { background: transparent; border: 2px dashed var(--input); color: var(--muted-foreground); }
+.tile-pause[aria-pressed="true"] { background: var(--foreground); color: var(--background); border-color: var(--foreground); }
+
+@media (max-width: 699px) {
+  .tile-big { font-size: 48px; }
+  .s22 .tile-face { padding: 12px 12px 36px; }
+  .s22 .tile-ln { font-size: 14px; }
+  .tile-paper .tile-id, .tile-paper .tile-badge { display: none; }
+  .tile-paper .tile-qr { width: 76%; margin-top: 4px; }
+}
+
+/* 動態：系統沒開「減少動態效果」才翻 */
+@media (prefers-reduced-motion: no-preference) {
+  .tile-grid > .tile { animation: tile-in .6s var(--tile-ease) both; animation-delay: calc(var(--i, 0) * 45ms); }
+  @keyframes tile-in { from { opacity: 0; transform: perspective(900px) rotateY(-70deg) translateX(-20px); } }
+  .tile.live .tile-faces { animation: tile-flip 10s var(--tile-ease) infinite; animation-delay: var(--d, 0s); }
+  @keyframes tile-flip { 0%, 44% { transform: translateY(0); } 50%, 94% { transform: translateY(-100%); } 100% { transform: translateY(0); } }
+  .tiles.paused .tile-faces { animation-play-state: paused; }
+}
+@media (min-width: 700px) { .tile-grid > .md-wide { grid-column: span 4; } }

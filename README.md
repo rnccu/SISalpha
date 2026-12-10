@@ -32,3 +32,16 @@ npm run build   # 輸出 dist/（index.html＋manifest、sw.js、圖示）
 ```
 
 推上 main 會由 `.github/workflows/deploy.yml` 部署到 GitHub Pages。設計規範見 `DESIGN.md`。
+
+## 原生 App 原型（Capacitor）
+
+`android/`、`ios/` 是 Capacitor 9 產生的原生專案，網頁程式碼完全共用。需要 Node 24 以上。
+
+```sh
+npm run cap:android   # 建置網頁 → 同步 → 用 Android Studio 開啟，按 Run 裝到手機或模擬器
+npm run cap:ios       # 同上，用 Xcode 開啟（只能在 Mac 上）
+```
+
+- 外部網址（iNCCU 服務、圖書館）用 App 內瀏覽器開啟（`src/native.ts`），登入狀態會保留。
+- Google 登入在 App 裡還沒接（Google 禁止在 App 內嵌網頁登入，要改用原生 Google Sign-In 外掛），原型先用示範帳號進入。
+- Android 返回鍵：回上一頁，在首頁時離開 App。

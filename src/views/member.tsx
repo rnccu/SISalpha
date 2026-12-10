@@ -18,7 +18,7 @@ function Row({ label, children }: { label: string; children: ReactNode }) {
 }
 
 /** 每秒跳動的時間，讓現場人員分辨是即時畫面還是截圖 */
-function LiveClock() {
+export function LiveClock() {
   const [t, setT] = useState(() => new Date());
   useEffect(() => { const i = setInterval(() => setT(new Date()), 1000); return () => clearInterval(i) }, []);
   return <span className="tnum">{t.toLocaleTimeString("zh-TW", { hour12: false })}</span>;

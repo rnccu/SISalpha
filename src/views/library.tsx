@@ -1,4 +1,5 @@
 import { LogIn, Search, SquareArrowOutUpRight } from "lucide-react";
+import { openExternal } from "@/native";
 import { useState } from "react";
 import { useApp } from "@/app-context";
 import { SectionLabel } from "@/components/section-label";
@@ -9,7 +10,7 @@ import { LIB_ACCOUNT, LIB_LINKS, libLogin, libSearch } from "@/modules";
 export function LibraryView() {
   const { member } = useApp();
   const [q, setQ] = useState("");
-  const open = (url: string) => window.open(url, "_blank", "noopener");
+  const open = (url: string) => openExternal(url);
 
   return (
     <>

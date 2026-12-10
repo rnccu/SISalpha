@@ -3,6 +3,7 @@ import { createContext, useCallback, useContext, useRef, useState, type ReactNod
 import { Button } from "@/components/ui/button";
 import { notify } from "@/components/ui/toast";
 import { LOGIN_URL, needsLogin, SESSION_MS, sidOf, ssoUrl, type Service } from "@/data";
+import { isNative, openExternal } from "@/native";
 import { useNow, type Settings } from "@/store";
 
 type Update = (p: Partial<Settings> | ((s: Settings) => Partial<Settings>)) => void;
@@ -39,10 +40,12 @@ export function InccuProvider({ s, update, children }: { s: Settings; update: Up
       usage: { ...p.usage, [svc.id]: { n: (p.usage[svc.id]?.n ?? 0) + 1, last: Date.now() } },
       ...(sid ? { loginAt: Date.now() } : {}),
     }));
-    window.open(url, target, target === "_blank" ? "noopener" : undefined);
+    openExternal(url, target);
   }, [s.target, s.remind, update]);
 
   const openLogin = useCallback(() => {
+    // 原生版：App 內瀏覽器。登入完關掉它，回來按「我已登入」。
+    if (isNative) { openExternal(LOGIN_URL); setWaiting(true); return }
     const w = 520, h = 680;
     popup.current = window.open(LOGIN_URL, "inccuLogin",
       `popup=yes,width=${w},height=${h},left=${window.screenX + (window.outerWidth - w) / 2},top=${window.screenY + 60}`);
@@ -67,7 +70,7 @@ export function InccuProvider({ s, update, children }: { s: Settings; update: Up
       {waiting && (
         <div role="region" aria-label="完成登入" className="fixed inset-x-0 bottom-0 z-40 border-t border-rule-strong bg-background pb-[env(safe-area-inset-bottom)]">
           <div className="mx-auto flex max-w-[1080px] flex-wrap items-center gap-3 px-5 py-4">
-            <p className="min-w-0 flex-1 basis-60 text-[15px]">在登入視窗完成 iNCCU 登入後，按右邊的按鈕繼續。登入視窗會自動關閉。</p>
+            <p className="min-w-0 flex-1 basis-60 text-[15px]">{isNative ? "在 iNCCU 頁面登入後關掉它，回來按右邊的按鈕。" : "在登入視窗完成 iNCCU 登入後，按右邊的按鈕繼續。登入視窗會自動關閉。"}</p>
             <div className="flex flex-wrap gap-2">
               <Button variant="ghost" onClick={() => setWaiting(false)}>取消</Button>
               <Button variant="outline" onClick={() => (popup.current && !popup.current.closed ? popup.current.focus() : openLogin())}>回到登入視窗</Button>

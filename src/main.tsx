@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import App from "@/App";
+import { isNative, wireBackButton } from "@/native";
 import { followTheme } from "@/theme";
 import "@/styles.css";
 
@@ -11,6 +12,8 @@ try {
 } catch { /* 沒有設定時跟隨系統 */ }
 followTheme();
 
-if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js");
+// 原生 App 的檔案本來就在手機裡，不需要 service worker
+wireBackButton();
+if (!isNative && "serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("./sw.js");
 
 createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>);

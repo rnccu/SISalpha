@@ -1,0 +1,28 @@
+name: iOS build
+# 確認 iOS App 編得過（模擬器版、不簽章）。只在相關檔案有改時跑。
+on:
+  pull_request:
+    paths: ["ios/**", "src/native.ts", "package.json", "package-lock.json", "capacitor.config.ts", ".github/workflows/ios.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: xcodebuild -version
+      - run: npm ci
+      - run: npm run test:ios-login
+      - run: npm run build && npx cap sync ios
+      - run: >
+          xcodebuild build -project ios/App/App.xcodeproj -scheme App -configuration Debug
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO

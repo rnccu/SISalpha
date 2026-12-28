@@ -8,6 +8,7 @@ import { Toaster } from "@/components/ui/toast";
 import { APP_NAME } from "@/config";
 import { InccuProvider } from "@/inccu";
 import { cn } from "@/lib/utils";
+import { clearInccuSession } from "@/native";
 import { HOME, mod, MODULES, TAB_BAR, type Route } from "@/modules";
 import { useSettings } from "@/store";
 import { EmbedView } from "@/views/embed";
@@ -36,8 +37,13 @@ function useRoute() {
 
 export default function App() {
   const [s, update, replace] = useSettings();
-  const [member, setMember, signOut] = useMember();
+  const [member, setMember, clearMember] = useMember();
   const [route, navigate] = useRoute();
+  const signOut = useCallback(() => {
+    clearInccuSession();
+    update({ loginAt: 0 });
+    clearMember();
+  }, [clearMember, update]);
 
   if (!member) return <SignInView onSignIn={(m) => { setMember(m); navigate("home") }} />;
 

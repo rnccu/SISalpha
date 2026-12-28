@@ -8,6 +8,7 @@ import { ICONS, SERVICES, type Service } from "@/data";
 import { useInccu } from "@/inccu";
 import { cn } from "@/lib/utils";
 import { mod, type Route } from "@/modules";
+import { hasInccuBrowser } from "@/native";
 import { LiveClock } from "@/views/member";
 import { topServices } from "@/views/shortcuts";
 
@@ -101,7 +102,7 @@ export function HomeView() {
                 <p className="tile-dim">登入狀態</p>
                 {loggedIn
                   ? <><div className="tile-big mt-auto tnum">{mins}<sub>分鐘</sub></div><p className="tile-ln">估計還登入著，點服務就直接進入</p></>
-                  : <p className="tile-ln mt-auto"><b>還沒在這裡登入 iNCCU</b><br />在別處登入過的話，直接點服務也會進入</p>}
+                  : <p className="tile-ln mt-auto"><b>還沒在這裡登入 iNCCU</b><br />{hasInccuBrowser ? "直接點服務，登入後會自動進入" : "在別處登入過的話，直接點服務也會進入"}</p>}
               </>
             </Tile>
 

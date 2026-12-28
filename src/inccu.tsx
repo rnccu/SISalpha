@@ -1,9 +1,9 @@
 // iNCCU 登入狀態與開啟服務。首頁和「iNCCU 捷徑」都會用到，所以放在最外層。
-import { createContext, useCallback, useContext, useRef, useState, type ReactNode } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { notify } from "@/components/ui/toast";
-import { LOGIN_URL, needsLogin, SESSION_MS, sidOf, ssoUrl, type Service } from "@/data";
-import { isNative, openExternal } from "@/native";
+import { LOGIN_URL, needsLogin, PORTAL_URL, SESSION_MS, sidOf, ssoUrl, type Service } from "@/data";
+import { hasInccuBrowser, isNative, onInccuSession, openExternal, openInccu } from "@/native";
 import { useNow, type Settings } from "@/store";
 
 type Update = (p: Partial<Settings> | ((s: Settings) => Partial<Settings>)) => void;
@@ -30,10 +30,21 @@ export function InccuProvider({ s, update, children }: { s: Settings; update: Up
   const loggedIn = left > 0;
   const mins = Math.min(SESSION_MS / 60_000, Math.max(1, Math.ceil(left / 60_000)));
 
+  // iOS App：登入狀態由 App 內瀏覽器回報，不用猜，也不用按「我已登入」
+  useEffect(() => onInccuSession((signedIn) => update({ loginAt: signedIn ? Date.now() : 0 })), [update]);
+
   const go = useCallback((svc: Service, target: Settings["target"] = s.target) => {
     // 校內服務一律先走免密碼直達：網頁讀不到 i.nccu 的真實登入狀態，本機計時只是估計，
     // 在別處登入、換裝置或閒置過久都會誤判。直達在 i.nccu 還登入時直接進入服務；
     // 已登出才會停在 iNCCU 登入頁，登入後再點一次即可。
+    if (hasInccuBrowser) {
+      const sid = sidOf(svc.url);
+      if (sid) {
+        update((p) => ({ usage: { ...p.usage, [svc.id]: { n: (p.usage[svc.id]?.n ?? 0) + 1, last: Date.now() } } }));
+        openInccu({ url: ssoUrl(sid), title: svc.title }).catch(() => notify("無法開啟，請再試一次"));
+        return;
+      }
+    }
     const sid = s.remind && needsLogin(svc) ? sidOf(svc.url) : null;
     const url = sid ? ssoUrl(sid) : svc.url;
     update((p) => ({
@@ -44,7 +55,11 @@ export function InccuProvider({ s, update, children }: { s: Settings; update: Up
   }, [s.target, s.remind, update]);
 
   const openLogin = useCallback(() => {
-    // 原生版：App 內瀏覽器。登入完關掉它，回來按「我已登入」。
+    if (hasInccuBrowser) {
+      openInccu({ url: PORTAL_URL, title: "登入 iNCCU", loginOnly: true }).catch(() => notify("無法開啟，請再試一次"));
+      return;
+    }
+    // Android：App 內瀏覽器。登入完關掉它，回來按「我已登入」。
     if (isNative) { openExternal(LOGIN_URL); setWaiting(true); return }
     const w = 520, h = 680;
     popup.current = window.open(LOGIN_URL, "inccuLogin",

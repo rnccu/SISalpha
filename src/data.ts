@@ -11,8 +11,11 @@ export const DATA_UPDATED = "2026-12-06";
  * 2026-11-30 起 i.nccu 加了 CSP form-action 'self'，帶 ReturnUrl 登入時表單送出後會轉址到
  * webapp.nccu.edu.tw，Chrome 依 CSP 擋下，登入按鈕看起來按不下去（2026-12-08 查證）。
  * 登入後開服務一律走 ssoUrl，會順便建立 webapp 登入狀態。
+ * 2026-12-28 再查：CSP 已沒有 form-action，直達網址未登入時也改成帶 ReturnUrl 的登入頁。學校可能再改，所以先不依賴它。
  */
 export const LOGIN_URL = "https://i.nccu.edu.tw/Login.aspx";
+/** 已登入會看到入口首頁，未登入才轉到登入頁；iOS App 用它來單純登入 */
+export const PORTAL_URL = "https://i.nccu.edu.tw/";
 /**
  * 免密碼直達：i.nccu 還記得你時直接跳到該服務，並順便替 webapp 重新建立登入狀態。
  * i.nccu 已登出時會掉到沒有 ReturnUrl 的登入頁（登入後要再點一次）。

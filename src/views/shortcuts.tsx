@@ -11,6 +11,7 @@ import { notify } from "@/components/ui/toast";
 import { CATEGORIES, DATA_UPDATED, SERVICES, type Service } from "@/data";
 import { useInccu } from "@/inccu";
 import { cn } from "@/lib/utils";
+import { hasInccuBrowser } from "@/native";
 
 type Filter = "all" | "fav" | Service["category"];
 
@@ -28,7 +29,11 @@ export function LoginPrompt() {
   if (loggedIn || waiting) return null;
   return (
     <div className="mx-5 flex flex-wrap items-center gap-3 border-s-2 border-brand-ink ps-3">
-      <p className="min-w-0 flex-1 basis-60 text-[15px]">已經在別處登入 iNCCU 的話，直接點服務就會進入；還沒登入就先按右邊登入。帳號密碼只在 iNCCU 網站輸入。</p>
+      <p className="min-w-0 flex-1 basis-60 text-[15px]">
+        {hasInccuBrowser
+          ? "直接點服務就好。需要登入時會先停在 iNCCU 登入頁，登入後自動進入。帳號密碼只在 iNCCU 網站輸入。"
+          : "已經在別處登入 iNCCU 的話，直接點服務就會進入；還沒登入就先按右邊登入。帳號密碼只在 iNCCU 網站輸入。"}
+      </p>
       <Button onClick={() => openLogin()}><LogIn aria-hidden />登入 iNCCU</Button>
     </div>
   );

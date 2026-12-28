@@ -7,6 +7,7 @@ import { Segmented } from "@/components/ui/segmented";
 import { Switch } from "@/components/ui/switch";
 import { notify } from "@/components/ui/toast";
 import { CATEGORIES, CUSTOM_ICONS, ICONS, type CategoryId, type IconName, type Service } from "@/data";
+import { hasInccuBrowser } from "@/native";
 import { cn } from "@/lib/utils";
 import { parseImport, type Settings } from "@/store";
 
@@ -99,7 +100,8 @@ export function SettingsDialog({ open, onOpenChange, s, update, replace, service
         </Row>
       </Group>
 
-      <Group zh="開啟方式" en="Behavior">
+      {/* iOS App 一律在 App 內開啟並經 iNCCU，這兩項沒有作用 */}
+      {!hasInccuBrowser && <Group zh="開啟方式" en="Behavior">
         <Row label="服務開在">
           <Segmented label="服務開在" value={s.target} onChange={(target) => update({ target })}
             options={[{ value: "_blank", label: "新分頁" }, { value: "_self", label: "目前分頁" }]} />
@@ -107,7 +109,7 @@ export function SettingsDialog({ open, onOpenChange, s, update, replace, service
         <Row label="經 iNCCU 開啟" hint="校內服務先經過 iNCCU：還記得你就直接進入，否則先登入再跳到該服務。">
           <Switch label="經 iNCCU 開啟" checked={s.remind} onChange={(remind) => update({ remind })} />
         </Row>
-      </Group>
+      </Group>}
 
       <Group zh="顯示的分類" en="Categories">
         <div className="flex flex-wrap gap-x-5 gap-y-3 py-3">

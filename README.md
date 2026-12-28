@@ -42,6 +42,11 @@ npm run cap:android   # 建置網頁 → 同步 → 用 Android Studio 開啟，
 npm run cap:ios       # 同上，用 Xcode 開啟（只能在 Mac 上）
 ```
 
-- 外部網址（iNCCU 服務、圖書館）用 App 內瀏覽器開啟（`src/native.ts`），登入狀態會保留。
+- 外部網址（圖書館等，以及 Android 的 iNCCU）用系統的 App 內瀏覽器開啟（`src/native.ts`），登入狀態會保留。
+- iOS 的 iNCCU 登入與校內服務改用自己的 `InccuBrowser`（`ios/App/App/InccuBrowser*.swift`）：
+  - 全部共用同一份 WKWebView Cookie。先開 `NewMoltkeSSO.aspx`，未登入就停在學校的登入頁，登入後自動進入服務；學校沒有自己轉過去時，App 會重開該服務。
+  - 不注入 JavaScript、不讀取也不儲存帳號密碼。主畫面只開 `https://*.nccu.edu.tw`，其他網址改用 SFSafariViewController。
+  - 在會員頁登出時，會一併清掉政大網域的 Cookie。
+  - 登入判斷在 `InccuLoginFlow.swift`，改完跑 `npm run test:ios-login`。Debug 版會在 Xcode 主控台印出 `[iNCCU]` 開頭的紀錄（只有路徑、Cookie 名稱與效期）。
 - Google 登入在 App 裡還沒接（Google 禁止在 App 內嵌網頁登入，要改用原生 Google Sign-In 外掛），原型先用示範帳號進入。
 - Android 返回鍵：回上一頁，在首頁時離開 App。

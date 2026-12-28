@@ -8,6 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "build:spec": "OUT=dist-spec ENTRY=specimen.html vite build",
     "typecheck": "tsc --noEmit",
+    "test:ios-login": "swiftc ios/App/App/InccuLoginFlow.swift ios/LoginFlowTests/main.swift -o /tmp/inccu-login-tests && /tmp/inccu-login-tests",
     "cap:sync": "npm run build && cap sync",
     "cap:android": "npm run cap:sync && cap open android",
     "cap:ios": "npm run cap:sync && cap open ios"
